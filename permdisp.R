@@ -172,7 +172,7 @@ beta.dispersion.figure <- (
 beta.dispersion.figure
 
 ggsave(
-  filename = "plots/Fig6.beta.dispersion.png",
+  filename = "plots/Fig5.beta.dispersion.png",
   plot = beta.dispersion.figure,
   width = 6.5, height = 2.5, scale = 1.75,
   dpi = 600, bg = "white"

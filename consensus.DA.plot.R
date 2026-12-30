@@ -216,7 +216,7 @@ load("aldex.RData", verbose = TRUE)
   
   set.seed(123)
   ggsave(
-    filename = "plots/Fig5.consensus.DA.png",
+    filename = "plots/Fig6.consensus.DA.png",
     plot = DA_figure,
     width = 6.5, height = 3.0, scale = 1.65,
     dpi = 600, bg = "white"

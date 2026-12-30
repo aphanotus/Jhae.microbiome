@@ -313,7 +313,7 @@ ancom.results <- bind_rows(
     Phylum, Class, Order, Family, Genus, Species
   )
 
-write.csv(ancom.results, "tables/TableS8.ANCOM.results.csv", row.names = FALSE)
+write.csv(ancom.results, "tables/TableS9.ANCOM.results.csv", row.names = FALSE)
 
 ################################################################################
 # Save the key objects

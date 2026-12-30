@@ -223,6 +223,7 @@ test.betadisp <- function (x, f, exclude.level = NULL, iter = 1e4-1, verbose = F
     theme_set(theme_bw())
     update_theme(legend.position = "none")
     update_theme(axis.ticks = element_blank())
+    update_theme(legend.box = "horizontal")
   }
 
   {
@@ -283,7 +284,7 @@ test.betadisp <- function (x, f, exclude.level = NULL, iter = 1e4-1, verbose = F
       stat_ellipse(aes(fill = month), geom = "polygon", alpha = 0.1, show.legend = FALSE) +
       scale_fill_manual(name = NULL, values = color.by.month) +
       geom_point(size = 3, alpha = 0.8) +
-      scale_color_manual(name = "Month of Ccllection", values = color.by.month) +
+      scale_color_manual(name = "Month of Collection", values = color.by.month) +
       coord_fixed() +
       theme(
         legend.position = "right"
@@ -378,7 +379,7 @@ test.betadisp <- function (x, f, exclude.level = NULL, iter = 1e4-1, verbose = F
     dpcoa.grt.rao.intensive_development <- plot_ordination(ps_grt_tree, ord_grt_DPCoA, color = "intensive_development") +
       geom_point(size = 3, alpha = 0.8) +
       scale_color_gradient(
-        name = "Intensive development (ha)", 
+        name = "Intensive\ndevelopment\n(ha)", 
         breaks = seq(1e5,6e5,1e5), labels = 1:6,
         low = color.by.urban[1], high = color.by.urban[2]
       ) +
@@ -386,7 +387,7 @@ test.betadisp <- function (x, f, exclude.level = NULL, iter = 1e4-1, verbose = F
       stat_ellipse(aes(group = intensive_development_tertile, fill = intensive_development_tertile),
                    geom = "polygon", alpha = 0.2, color = "gray95") +
       scale_fill_manual(
-        name = "Intensive development terile", 
+        name = "Intensive\ndevelopment\ntertile", 
         values = c("Low" = color.by.urban[1], "Medium" = color.by.urban[2], "High" = color.by.urban[3])
       ) +
       coord_fixed() +
@@ -401,18 +402,35 @@ test.betadisp <- function (x, f, exclude.level = NULL, iter = 1e4-1, verbose = F
 
   }
 
+  
   figure_PCoA <- (
-    (pcoa.july.bray.host_plant | pcoa.july.unifrac.host_plant | dpcoa.july.rao.host_plant) /
-    (pcoa.grt.bray.month | pcoa.grt.unifrac.month | dpcoa.grt.rao.month) /
-    (pcoa.grt.bray.intensive_development | pcoa.grt.unifrac.intensive_development | dpcoa.grt.rao.intensive_development) /
+    pcoa.july.bray.host_plant + pcoa.july.unifrac.host_plant + dpcoa.july.rao.host_plant +
+    pcoa.grt.bray.month + pcoa.grt.unifrac.month + dpcoa.grt.rao.month + 
+    pcoa.grt.bray.intensive_development + pcoa.grt.unifrac.intensive_development + dpcoa.grt.rao.intensive_development
+  ) +
+    plot_annotation(tag_levels = 'A') +
+    plot_layout(
+      ncol = 3, nrow = 3,
+      widths = c(1, 1, 2),
+      heights = c(1, 1, 1)
+    )
+
+  ggsave(
+    filename = "plots/Fig4.ordination.plots.png",
+    plot = figure_PCoA,
+    width = 6.5, height = 4, scale = 1.8,
+    dpi = 600, bg = "white"
+  )
+
+  green_space_PCoA <- (
     (pcoa.grt.bray.green_space | pcoa.grt.unifrac.green_space | dpcoa.grt.rao.green_space) 
   ) +
     plot_annotation(tag_levels = 'A')
 
   ggsave(
     filename = "plots/FigS3.PCoA.png",
-    plot = figure_PCoA,
-    width = 6.5, height = (6.5)*(4/3), scale = 1.8,
+    plot = green_space_PCoA,
+    width = 6.5, height = (6.5)*(1/3), scale = 1.8,
     dpi = 600, bg = "white"
   )
 
@@ -519,7 +537,7 @@ save(
   metadata_grt,
   pcoa.grt.bray.green_space, pcoa.grt.unifrac.green_space, dpcoa.grt.rao.green_space,
   pcoa.grt.bray.intensive_development, pcoa.grt.unifrac.intensive_development, dpcoa.grt.rao.intensive_development,
-  figure_PCoA,
+  figure_PCoA, green_space_PCoA,
   perm_bray_full, perm_unifrac_full, perm_rao_full,
   full.model.adonis.results,
   file = "beta.analysis.RData"

@@ -302,7 +302,7 @@ aldex_results <- bind_rows(
 ) |> 
   relocate(contrast)
 
-write.csv(aldex_results, "tables/TableS9.ALDEx2.results.csv", row.names = FALSE)
+write.csv(aldex_results, "tables/TableS10.ALDEx2.results.csv", row.names = FALSE)
 
 
 ################################################################################
